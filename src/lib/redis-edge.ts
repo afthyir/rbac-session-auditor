@@ -1,5 +1,6 @@
 import {
   AUDIT_MAX_LEN,
+  AUDIT_RETENTION_SECONDS,
   KEYS,
   PROBE_WINDOW_SECONDS,
   parseSessionRecord,
@@ -71,6 +72,7 @@ export async function audit(event: AuditEvent): Promise<void> {
     await pipeline([
       ["LPUSH", KEYS.audit, serializeAudit(event)],
       ["LTRIM", KEYS.audit, 0, AUDIT_MAX_LEN - 1],
+      ["EXPIRE", KEYS.audit, AUDIT_RETENTION_SECONDS],
     ]);
   } catch {
     /* ignore */

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { LoginForm } from "./login-form";
 
 export default function LoginPage() {
@@ -10,6 +11,9 @@ export default function LoginPage() {
       <div className="card">
         <LoginForm />
       </div>
+      <p className="text-xs text-muted">
+        Demo only: use a throwaway email. See the <Link href="/privacy" className="underline">privacy notice</Link>.
+      </p>
     </div>
   );
 }

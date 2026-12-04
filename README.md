@@ -307,3 +307,5 @@ Released under the [MIT License](LICENSE) © 2026 afthyir.
 **If this helped you think about access control, consider leaving a star**
 
 </div>
+
+<sub>[Privacy notice](https://auth.afthyir.co.uk/privacy) · [Security policy](SECURITY.md)</sub>

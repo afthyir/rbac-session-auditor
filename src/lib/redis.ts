@@ -2,6 +2,7 @@ import "server-only";
 import Redis from "ioredis";
 import {
   AUDIT_MAX_LEN,
+  AUDIT_RETENTION_SECONDS,
   KEYS,
   parseAudit,
   parseSessionRecord,
@@ -134,6 +135,7 @@ export async function logEvent(event: AuditEvent): Promise<void> {
       .multi()
       .lpush(KEYS.audit, serializeAudit(event))
       .ltrim(KEYS.audit, 0, AUDIT_MAX_LEN - 1)
+      .expire(KEYS.audit, AUDIT_RETENTION_SECONDS)
       .exec();
   } catch {
     /* ignore */

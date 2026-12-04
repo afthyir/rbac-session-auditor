@@ -51,6 +51,7 @@ export const KEYS = {
 export const PROBE_WINDOW_SECONDS = 300;
 export const PROBE_MAX_ATTEMPTS = 20;
 export const AUDIT_MAX_LEN = 5000;
+export const AUDIT_RETENTION_SECONDS = 30 * 24 * 60 * 60; // log is deleted after 30 days without new events
 
 // ---- Audit log ----------------------------------------------------------
 

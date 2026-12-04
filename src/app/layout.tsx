@@ -41,6 +41,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         <footer className="border-t border-line/60 py-6 text-center font-mono text-xs text-muted">
           afthyir@web ~ % rbac-session-auditor
+          {" "}·{" "}
+          <Link href="/privacy" className="underline hover:text-accent">
+            Privacy
+          </Link>
         </footer>
       </body>
     </html>
