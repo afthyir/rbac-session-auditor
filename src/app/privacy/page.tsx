@@ -20,7 +20,8 @@ export default function PrivacyPage() {
         <li><b>Account data:</b> your email address and a hashed password, stored by Supabase Auth.</li>
         <li><b>Role:</b> a role (guest, engineer or admin) linked to your account.</li>
         <li><b>Session data:</b> a session ID and role, held in Redis for the length of your session (at most 24 hours), plus one strictly necessary cookie that keeps you signed in.</li>
-        <li><b>Security log:</b> sign-ins, sign-outs, denied requests and role or session changes, with your IP address, the page requested and a shortened user ID.</li>
+        <li><b>Security log:</b> sign-ins, sign-outs, denied requests and role or session changes, with your IP address, the page requested and your user ID. Anonymous requests that are denied are logged too, and denied requests are counted per IP address for five minutes to limit abuse.</li>
+        <li><b>Provider logs:</b> Supabase and Vercel keep their own technical logs (such as IP address and browser type) to run and secure their services.</li>
       </ul>
 
       <h2 className="text-lg font-semibold">Why, and the legal basis</h2>
@@ -34,7 +35,7 @@ export default function PrivacyPage() {
       <ul className="list-disc space-y-1 pl-5">
         <li>Sessions: until the session expires or is revoked.</li>
         <li>Security log: only the most recent 5,000 events are kept, and the whole log is deleted after 30 days without new events.</li>
-        <li>Account data: until you ask for the account to be deleted.</li>
+        <li>Account data: until you ask for the account to be deleted. Deleting the account also deletes your role. Security log entries that mention its user ID are not edited individually; they age out as described above.</li>
       </ul>
 
       <h2 className="text-lg font-semibold">Who processes it</h2>
@@ -52,7 +53,7 @@ export default function PrivacyPage() {
       </p>
 
       <p className="text-muted">
-        Please use a throwaway email address for this demo. Do not reuse a real password.
+        This demo is not intended for children under 13. Please use a throwaway email address for this demo. Do not reuse a real password.
       </p>
     </div>
   );

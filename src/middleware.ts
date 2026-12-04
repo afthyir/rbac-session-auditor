@@ -15,7 +15,7 @@ import {
 // clean the path -> check the token -> check the Redis whitelist -> check the role.
 // Pages and API routes check again themselves (see lib/auth.ts).
 
-const PUBLIC = new Set(["/", "/login", "/api/health", "/api/auth/session", "/api/auth/logout"]);
+const PUBLIC = new Set(["/", "/login", "/privacy", "/api/health", "/api/auth/session", "/api/auth/logout"]);
 
 // Longest matching prefix wins. "hide" means answer 404 instead of 403,
 // so outsiders can't tell whether /admin exists.
